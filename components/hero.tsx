@@ -1,4 +1,4 @@
-import { ArrowDownIcon, FileTextIcon, GithubIcon, LinkedinIcon, MailIcon } from 'lucide-react';
+import { ArrowDownIcon, GithubIcon, LinkedinIcon, MailIcon } from 'lucide-react';
 import { Horizon } from '@/components/horizon';
 import { profile } from '@/lib/site';
 
@@ -16,18 +16,16 @@ export function Hero() {
       className="hero relative isolate overflow-hidden border-b border-border"
     >
       <Horizon />
-      <div className="shell pb-[52px] pt-[296px] md:pb-24 md:pt-[116px]">
-        <p className="eyebrow mb-4">{profile.role}</p>
-        <h1 id="hero-heading" className="text-[clamp(2.6rem,7vw,5.75rem)] font-bold leading-none tracking-[-0.045em] text-white">
-          {profile.name}<span className="text-primary-soft">.</span>
-        </h1>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#dfdfed] sm:text-xl md:w-1/2">
+      <div className="shell">
+        <h1 id="hero-heading">{profile.name}</h1>
+        <p className="hero-role">{profile.role}</p>
+        <p className="hero-intro">
           I design and build web and mobile apps at Icarian Software Solutions. At Legends Global,
           I built features for a commerce platform serving 100+ storefronts and led day-to-day work for a team of nine.
         </p>
 
-        <div className="mt-10 flex flex-wrap items-center gap-2 sm:gap-3">
-          <a href="#work" className="btn-primary px-3 py-3 text-sm sm:px-6 sm:text-base">
+        <div className="mt-6 flex flex-wrap items-center gap-3.5 md:gap-6">
+          <a href="#work" className="btn-primary px-4 py-3 sm:text-base md:px-6">
             View projects
             <ArrowDownIcon className="h-4 w-4" aria-hidden="true" />
           </a>
@@ -35,14 +33,13 @@ export function Hero() {
             href={profile.resume}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-secondary px-3 py-3 text-sm sm:px-6 sm:text-base"
+            className="inline-flex min-h-11 items-center text-sm font-medium underline decoration-[#59836b] underline-offset-[6px] hover:text-primary-soft sm:text-base"
           >
-            <FileTextIcon className="h-4 w-4" aria-hidden="true" />
             View resume
           </a>
         </div>
 
-        <ul className="mt-8 flex items-center gap-1" aria-label="Elsewhere">
+        <ul className="mt-3.5 flex items-center gap-1 md:col-start-2 md:row-start-4 md:mt-6 md:justify-self-end" aria-label="Elsewhere">
           {socials.map(({ href, label, icon: Icon }) => (
             <li key={label}>
               <a

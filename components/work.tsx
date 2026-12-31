@@ -2,34 +2,25 @@ import { ArrowUpRightIcon, GithubIcon } from 'lucide-react';
 import { BrowserFrame } from '@/components/browser-frame';
 import { Section } from '@/components/section';
 import { projects } from '@/lib/site';
-import { cn } from '@/lib/utils';
 
 export function Work() {
   return (
-    <Section
-      id="work"
-      eyebrow="Portfolio"
-      title="Selected projects"
-    >
-      <div className="space-y-16 sm:space-y-24">
-        {projects.map((project, index) => (
+    <Section id="work" title="Selected projects">
+      <div className="grid gap-x-[5vw] gap-y-[52px] md:grid-cols-2 md:gap-y-[70px]">
+        {projects.map((project) => (
           <article
             key={project.id}
             id={`project-${project.id}`}
             aria-labelledby={`project-${project.id}-title`}
-            className="grid items-center gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-14"
+            className="flex min-w-0 flex-col gap-6"
           >
-            <BrowserFrame
-              image={project.image}
-              url={project.live?.href}
-              className={cn(index % 2 === 1 && 'lg:order-2')}
-            />
+            <BrowserFrame image={project.image} />
             <div>
               <p className="text-sm text-muted-foreground">{project.meta}</p>
-              <h3 id={`project-${project.id}-title`} className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+              <h3 id={`project-${project.id}-title`} className="mt-2 subsection-title">
                 {project.title}
               </h3>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{project.summary}</p>
+              <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">{project.summary}</p>
               <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
                 {project.tags.map((tag) => (
                   <li key={tag} className="tag">

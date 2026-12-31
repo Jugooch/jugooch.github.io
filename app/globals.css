@@ -4,25 +4,19 @@
 
 @layer base {
   :root {
-    --background: 240 30% 6%;
-    --foreground: 230 30% 96%;
-
-    /* Raised surface for cards and alternating sections */
-    --card: 240 28% 9%;
-    --surface: 240 26% 8%;
-
-    --primary: 252 100% 67%;
-    --primary-foreground: 0 0% 100%;
-    /* Light violet for small text on dark surfaces (passes 4.5:1) */
-    --primary-soft: 252 100% 84%;
-
-    --muted: 240 22% 16%;
-    --muted-foreground: 230 16% 72%;
-
-    --border: 240 20% 17%;
-    --input: 240 20% 20%;
-    --ring: 252 100% 75%;
-
+    color-scheme: dark;
+    --background: 240 5% 4%;
+    --foreground: 135 16% 95%;
+    --card: 240 3% 9%;
+    --surface: 240 4% 6%;
+    --muted: 240 10% 16%;
+    --muted-foreground: 240 3% 74%;
+    --border: 240 3% 19%;
+    --input: 146 8% 47%;
+    --primary: 145 64% 75%;
+    --primary-soft: 145 64% 75%;
+    --primary-foreground: 147 55% 7%;
+    --ring: 145 63% 74%;
     --header-height: 4rem;
   }
 
@@ -54,21 +48,27 @@
 }
 
 @layer components {
-  /* Page content column: ~1150px max with responsive gutters */
   .shell {
-    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-screen-xl px-[4.5vw] md:px-[5vw];
   }
 
-  .eyebrow {
-    @apply text-sm font-medium uppercase tracking-[0.18em] text-primary-soft;
+  .section-title, .subsection-title {
+    font: normal clamp(43px, 5vw, 72px)/1.09 Georgia, serif;
+    letter-spacing: -.06em;
+    text-wrap: balance;
+  }
+
+  .subsection-title {
+    font-size: clamp(34px, 3.2vw, 50px);
+    letter-spacing: -.065em;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-colors;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors;
   }
 
   .btn-primary {
-    @apply btn bg-primary text-primary-foreground hover:bg-primary/90;
+    @apply btn bg-primary text-primary-foreground hover:bg-[#c2ffda];
   }
 
   .btn-secondary {
@@ -76,39 +76,122 @@
   }
 
   .tag {
-    @apply rounded-full border border-primary/25 bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary-soft;
+    @apply text-sm text-primary-soft;
+  }
+
+  .tag:not(:last-child)::after {
+    content: " /";
+    padding-left: 5px;
+    color: #84968c;
   }
 }
+
+::selection { color: #09140e; background: #a6ebbf; }
+.wordmark { font: italic 600 24px Georgia, serif; letter-spacing: -.06em; }
+.hero ul a, header nav ul a { color: #cfdbd3; }
+.hero ul a:hover, header nav a:hover, #experience a:hover, #about a:hover { color: #b0f6cb; }
 
 .hero {
   display: grid;
   align-items: center;
-  min-height: min(100svh, 1080px);
+  min-height: clamp(690px, 93svh, 960px);
+  background: #050608;
+  color: white;
+}
+
+/* Apply the same color ramp to the interactive scene and the still fallback. */
+.hero canvas, .hero::after {
+  filter: url('/jade-ink.svg#jade');
+  mask-image: linear-gradient(to right, transparent 48%, black 60%);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -12;
+  pointer-events: none;
   background: #050608 url('/images/horizon.webp') 77.7% 49% / max(100vw, min(110svh, 1188px)) auto no-repeat;
 }
 
-.hero .eyebrow { color: #cabbff; font-weight: 600; }
-.hero a, .hero p.text-lg { font-weight: 500; }
-.hero ul a, header nav ul a { color: #cecedf; }
-.hero ul a:hover, header nav ul a:hover { color: white; }
+.hero .shell {
+  display: grid;
+  grid-template-columns: 54% 46%;
+  align-items: center;
+  padding-block: 110px 48px;
+}
+
+.hero .shell > :not(ul) { grid-column: 1; }
+
+.hero h1 {
+  font: italic clamp(106px, 11.8vw, 180px)/.82 Georgia, serif;
+  letter-spacing: -.068em;
+  text-indent: -.64em;
+  padding-left: .62em;
+  width: 3.9em;
+  margin-bottom: .2em;
+}
+
+.hero h1::first-line { font-style: normal; }
+
+.hero-role {
+  @apply mt-2.5 flex items-center gap-3.5 font-medium text-primary-soft;
+  font-size: clamp(17px, 1.6vw, 24px);
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+
+.hero-role::before { content: ''; width: 2em; height: 1px; background: currentColor; }
+.hero-intro {
+  max-width: min(29em, 43vw);
+  font-size: clamp(16px, 1.28vw, 19px);
+  line-height: 1.53;
+  color: #c3cec8;
+  margin-top: 14px;
+}
+
+.project-frame {
+  @apply w-full overflow-hidden rounded-md;
+  aspect-ratio: 68 / 43;
+  background: #131315;
+  box-shadow: 0 0 0 1px #ffffff12;
+}
+
+/* Extend portrait screenshots' solid margins without clipping the UI. */
+#project-contrack figure { background: white; }
+#project-cybersweeper figure { background: #0c0a08; }
+#project-contrack img, #project-cybersweeper img { object-fit: contain; }
+
+@media (max-width: 1000px) {
+  .hero .shell { grid-template-columns: 56% 44%; }
+  .hero h1 { font-size: 12vw; }
+  .hero ul a { padding-inline: 6px; }
+}
 
 @media (max-width: 767px) {
-  .hero {
+  .wordmark { font-size: 19px; }
+  .hero { min-height: auto; }
+  .hero::after {
     background-image: url('/images/horizon-mobile.webp');
     background-size: auto 345px;
     background-position: 63% top;
-    align-items: start;
-    min-height: auto;
+    mask-image: none;
   }
-  .hero .eyebrow { font-size: .7rem; letter-spacing: .12em; }
+  .hero .shell {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    padding-block: 285px 44px;
+  }
+  .hero h1 {
+    font-size: clamp(50px, 14vw, 92px);
+    width: auto;
+    padding: 0;
+    text-indent: 0;
+    line-height: 1.07;
+  }
+  .hero-intro { max-width: 100%; }
 }
-
-.btn-primary {
-  background: #c3afff;
-  color: #171129;
-}
-.btn-primary:hover { background: #d9caff; }
-.btn { min-height: 44px; }
 
 /* Cover the poster briefly during startup. It reveals itself even without JS. */
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {

@@ -24,7 +24,7 @@ const fields = [
 ] as const;
 
 const fieldClass =
-  'w-full rounded-lg border border-input bg-background px-4 py-2.5 text-foreground placeholder:text-muted-foreground/60 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/40';
+  'w-full rounded-lg border border-input bg-background px-4 py-2.5 text-foreground placeholder:text-muted-foreground transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/40';
 
 export function Contact() {
   const [form, setForm] = useState(emptyForm);
@@ -65,8 +65,7 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-heading" className="border-t border-border/60 bg-surface py-16 sm:py-24 lg:py-28">
       <div className="shell grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
         <div>
-          <p className="eyebrow mb-3">Contact</p>
-          <h2 id="contact-heading" className="text-3xl font-bold tracking-tight sm:text-4xl">
+          <h2 id="contact-heading" className="section-title">
             Let’s talk
           </h2>
           <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">

@@ -5,7 +5,7 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-space-grotesk)'],
+        sans: ['"Segoe UI"', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: 'hsl(var(--border))',

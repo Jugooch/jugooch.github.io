@@ -4,7 +4,7 @@ import { education, skills } from '@/lib/site';
 
 export function About() {
   return (
-    <Section id="about" eyebrow="About" title="Get to know me">
+    <Section id="about" title="Get to know me">
       <div className="grid gap-10 md:grid-cols-[220px_1fr] md:gap-14 lg:grid-cols-[260px_1fr]">
         <Image
           src="/justice-2026.webp"
@@ -38,7 +38,7 @@ export function About() {
       </div>
 
       <div id="skills" className="mt-20">
-        <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">Skills</h3>
+        <h3 className="subsection-title">Skills</h3>
         <dl className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
           {skills.map(({ category, items }) => (
             <div key={category} className="border-t border-border pt-4">
@@ -50,7 +50,7 @@ export function About() {
       </div>
 
       <div className="mt-14">
-        <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">Education</h3>
+        <h3 className="subsection-title">Education</h3>
         <ul className="mt-5 grid gap-6 md:grid-cols-2">
           {education.map((item) => (
             <li key={item.school}>

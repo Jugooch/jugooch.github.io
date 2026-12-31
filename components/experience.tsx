@@ -9,7 +9,6 @@ export function Experience() {
   return (
     <Section
       id="experience"
-      eyebrow="Experience"
       title="Professional experience"
       className="border-y border-border/60 bg-surface"
     >
@@ -45,10 +44,10 @@ export function Experience() {
 
       {earlier.length > 0 && (
         <div className="mt-16">
-          <h3 className="eyebrow mb-6">Earlier</h3>
+          <h3 className="sr-only">Earlier</h3>
           <ul className="grid gap-6 md:grid-cols-3">
             {earlier.map((role) => (
-              <li key={role.company} className="rounded-xl border border-border bg-card p-5">
+              <li key={role.company} className="rounded-xl bg-card p-5">
                 <RoleHeader role={role} compact />
                 <ul className="mt-3 list-disc space-y-2 pl-4 text-sm leading-relaxed text-muted-foreground marker:text-primary-soft">
                   {role.highlights.map((point) => <li key={point}>{point}</li>)}

@@ -194,38 +194,14 @@ export const experience: Experience[] = [
 /** Roles shown in full; the rest render as a compact "Earlier" list. */
 export const FEATURED_EXPERIENCE_COUNT = 4;
 
-export const skills = {
-  core: [
-    'Next.js',
-    'React',
-    'Vue.js',
-    'TypeScript',
-    'Tailwind CSS',
-    'Java',
-    'C#',
-    'Figma',
-    'AI integrations',
-  ],
-  supporting: [
-    'JavaScript',
-    'Python',
-    'SQL',
-    'Flutter',
-    'Spring Boot',
-    'ASP.NET',
-    'REST APIs',
-    'Microservices',
-    'PostgreSQL',
-    'Supabase',
-    'Firebase',
-    'Azure',
-    'Vercel',
-    'Git',
-    'OpenAI API',
-    'Anthropic API',
-    'CI/CD',
-  ],
-};
+export const skills = [
+  { category: 'Languages', items: ['TypeScript', 'JavaScript', 'HTML', 'CSS', 'C#', 'Java', 'Python', 'SQL'] },
+  { category: 'Frontend', items: ['React', 'Next.js', 'Vue.js', 'Tailwind CSS'] },
+  { category: 'Backend & Data', items: ['Spring Boot', 'ASP.NET', 'REST APIs', 'PostgreSQL'] },
+  { category: 'Cloud & DevOps', items: ['Git', 'Azure', 'Vercel'] },
+  { category: 'Design & UX', items: ['Figma', 'UI/UX Design', 'Design Systems'] },
+  { category: 'AI', items: ['Claude Code', 'Codex', 'Deepseek'] },
+];
 
 export const education = [
   {

@@ -14,13 +14,12 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="hero relative isolate overflow-hidden border-b border-border"
     >
-      <div className="shell relative pb-14 pt-32 sm:pb-20 sm:pt-40 lg:pb-24 lg:pt-44">
-        <div aria-hidden="true" className="planet" />
+      <div className="shell pb-[52px] pt-[296px] md:pb-24 md:pt-[116px]">
         <p className="eyebrow mb-4">{profile.role}</p>
-        <h1 id="hero-heading" className="text-[clamp(2.6rem,7vw,5.75rem)] font-bold leading-none tracking-[-0.055em]">
+        <h1 id="hero-heading" className="text-[clamp(2.6rem,7vw,5.75rem)] font-bold leading-none tracking-[-0.045em] text-white">
           {profile.name}<span className="text-primary-soft">.</span>
         </h1>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl md:w-[55%]">
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#dfdfed] sm:text-xl md:w-1/2">
           I design and build web and mobile apps at Icarian Software Solutions. At Legends Global,
           I built features for a commerce platform serving 100+ storefronts and led day-to-day work for a team of nine.
         </p>

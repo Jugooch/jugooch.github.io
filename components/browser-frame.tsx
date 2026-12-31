@@ -27,15 +27,24 @@ export function BrowserFrame({
           </span>
         )}
       </div>
-      <Image
-        src={image.src}
-        alt={image.alt}
-        width={image.width}
-        height={image.height}
-        priority={priority}
-        sizes="(min-width: 1024px) 640px, 100vw"
-        className="h-auto w-full"
-      />
+      <picture>
+        <source
+          type="image/webp"
+          srcSet={[480, 640, 800, image.width].map((width) => {
+            const src = width === image.width ? image.src : image.src.replace('.webp', `-${width}.webp`);
+            return `${src} ${width}w`;
+          }).join(', ')}
+          sizes="(min-width: 1152px) 581px, (min-width: 1024px) calc(56.52vw - 68px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+        />
+        <Image
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          priority={priority}
+          className="h-auto w-full"
+        />
+      </picture>
     </figure>
   );
 }

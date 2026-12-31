@@ -109,3 +109,21 @@
 }
 .btn-primary:hover { background: #d9caff; }
 .btn { min-height: 44px; }
+
+/* Cover the poster briefly during startup. It reveals itself even without JS. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -11;
+    background: #050608;
+    pointer-events: none;
+    opacity: 0;
+    animation: reveal-poster .35s .85s backwards;
+  }
+  @keyframes reveal-poster {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+}

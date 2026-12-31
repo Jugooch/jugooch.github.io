@@ -40,6 +40,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        <link rel="preload" as="image" href="/images/horizon-mobile.webp" media="(max-width: 767px)" fetchPriority="high" />
+        <link rel="preload" as="image" href="/images/horizon.webp" media="(min-width: 768px)" fetchPriority="high" />
+      </head>
       <body className={`${spaceGrotesk.variable} font-sans antialiased`}>{children}</body>
     </html>
   );

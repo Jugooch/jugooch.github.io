@@ -1,4 +1,5 @@
 import { ArrowDownIcon, FileTextIcon, GithubIcon, LinkedinIcon, MailIcon } from 'lucide-react';
+import { Horizon } from '@/components/horizon';
 import { profile } from '@/lib/site';
 
 const socials = [
@@ -14,6 +15,7 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="hero relative isolate overflow-hidden border-b border-border"
     >
+      <Horizon />
       <div className="shell pb-[52px] pt-[296px] md:pb-24 md:pt-[116px]">
         <p className="eyebrow mb-4">{profile.role}</p>
         <h1 id="hero-heading" className="text-[clamp(2.6rem,7vw,5.75rem)] font-bold leading-none tracking-[-0.045em] text-white">

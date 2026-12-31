@@ -11,7 +11,7 @@ export const profile = {
 };
 
 export const navItems = [
-  { href: '/#work', label: 'Work' },
+  { href: '/#work', label: 'Projects' },
   { href: '/#experience', label: 'Experience' },
   { href: '/#about', label: 'About' },
   { href: '/#contact', label: 'Contact' },
@@ -35,7 +35,7 @@ export const projects: Project[] = [
     title: 'ConTrack',
     meta: 'Mobile + web product · Icarian Software Solutions',
     summary:
-      'General contractors text jobs to their subcontractors. Subs open a link — no app to install — and submit photos, notes, and a signature for approval.',
+      'I designed and built a way for contractors to assign jobs by text. Subcontractors open a link, accept the job and send back photos, notes and a signature for approval, all without installing an app.',
     tags: ['Product design', 'Full-stack', 'Next.js', 'Twilio'],
     image: {
       src: '/images/work/contrack-surfaces.webp',
@@ -44,6 +44,21 @@ export const projects: Project[] = [
       height: 810,
     },
     live: { label: 'Visit ConTrack', href: 'https://www.contrack-app.com/' },
+  },
+  {
+    id: 'cademio',
+    title: 'Cademio',
+    meta: 'Academic advising · In development since Sep 2026',
+    summary:
+      'I’m building Cademio to help college advisors track students’ progress and spot course planning issues early. Students can ask questions like “Can I take this class next term?” and see which college rules their schedule passes and what still needs an advisor’s review.',
+    tags: ['Next.js', 'TypeScript', 'PostgreSQL'],
+    image: {
+      src: '/images/work/cademio.webp',
+      alt: 'Cademio’s demo showing a four-course schedule that passes 11 checks and keeps Friday free.',
+      width: 1360,
+      height: 860,
+    },
+    live: { label: 'Try the Cademio demo', href: 'https://www.cademio.app/' },
   },
   {
     id: 'gender-violence-project',
@@ -83,7 +98,6 @@ export interface Experience {
   type?: 'Part-time' | 'Contract';
   start: string;
   end: string;
-  summary?: string;
   highlights: string[];
   /** Ids from `projects` that came out of this role */
   projects?: string[];
@@ -91,32 +105,30 @@ export interface Experience {
 
 export const experience: Experience[] = [
   {
-    company: 'Legends Global',
-    role: 'Full-Stack E-Commerce Developer',
-    start: 'Sep 2025',
-    end: 'Present',
-    summary:
-      'Multi-tenant B2B e-commerce platform serving five enterprise clients and 100+ storefronts, built on a Next.js frontend and Java microservices backend.',
-    highlights: [
-      'Took on day-to-day leadership of the nine-person Core Commerce development and support team after a management transition, coordinating priorities, production support, and feature delivery.',
-      'Reduced the active engineering backlog from 100+ items to about 10 by restructuring ticket prioritization around high-impact issues and technical improvements.',
-      'Meet with clients weekly to gather requirements and turn business priorities into actionable work for the team.',
-    ],
-  },
-  {
     company: 'Icarian Software Solutions LLC',
     role: 'Founder & Lead Software Engineer',
     type: 'Part-time',
     start: 'Jul 2025',
     end: 'Present',
-    summary:
-      'A software consultancy focused on rapid prototyping and product development across web and mobile.',
     highlights: [
-      'Own the full lifecycle for each product: research, UX design, architecture, development, testing, deployment, and user feedback.',
-      'Designed and launched the production website for nonprofit client The Gender Violence Project.',
-      'Build with Next.js, Vue.js, Flutter, Supabase, and Tailwind CSS, integrating Stripe, Supabase Auth, OpenAI, and Firebase.',
+      "Design, develop, and deploy full-stack web and mobile applications, owning product development from initial concept and UX design through implementation and production.",
+      "Build user-facing applications using Next.js, Vue.js, Flutter, and Tailwind CSS, with backend integrations including Supabase, Firebase, and Stripe.",
+      "Designed and launched a production website for nonprofit client The Gender Violence Project, translating client requirements into a complete customer-facing experience.",
+      "Prototype and iterate on application experiences using Figma, modern frontend frameworks, agentic coding (Claude Code, Codex, Deepseek), and user feedback.",
     ],
-    projects: ['contrack', 'gender-violence-project'],
+    projects: ['contrack', 'cademio', 'gender-violence-project'],
+  },
+  {
+    company: 'Legends Global',
+    role: 'Full-Stack E-Commerce Developer',
+    start: 'Sep 2025',
+    end: 'Dec 2026',
+    highlights: [
+      "Developed and maintained a multi-tenant e-commerce platform supporting 100+ storefronts for global clients including Real Madrid, FIFA, and Borussia Dortmund, using Next.js, TypeScript, and Java microservices.",
+      "Built and maintained production application features across the frontend and backend, integrating user-facing functionality with enterprise services and APIs.",
+      "Collaborated directly with clients to understand product requirements, identify usability and technical issues, and translate business needs into actionable engineering work.",
+      "Took on day-to-day leadership of a nine-person engineering and support team, prioritizing development work and reducing the active backlog from 100+ issues to approximately 10.",
+    ],
   },
   {
     company: 'Vortex Computation',
@@ -125,8 +137,9 @@ export const experience: Experience[] = [
     start: 'Sep 2025',
     end: 'Mar 2026',
     highlights: [
-      'Designed and deployed a scheduling application with Power Apps, Dataverse, and Power BI, replacing a client’s Excel-based workflow with a centralized drag-and-drop calendar.',
-      'Worked in a three-person team to design and ship a client-facing Next.js application from design through production.',
+      "Designed and developed a custom scheduling application using Power Apps and Microsoft Dataverse, replacing an Excel-based workflow with an interactive drag-and-drop calendar.",
+      "Translated client workflows and requirements into a centralized scheduling interface supporting day-to-day business operations.",
+      "Collaborated with a three-person engineering team to develop and deliver a client-facing Next.js application, contributing across design, development, and deployment.",
     ],
   },
   {
@@ -136,8 +149,9 @@ export const experience: Experience[] = [
     start: 'Sep 2024',
     end: 'Jun 2025',
     highlights: [
-      'Architected and delivered the first version of an AI-powered EdTech platform with the founding team.',
-      'Led early product strategy and UX design while building most of the full-stack application with Next.js, Python, Supabase, and Vercel.',
+      "Led early product design and full-stack development of an AI-powered EdTech platform, translating educational goals into functional user experiences.",
+      "Developed the majority of the application using Next.js, Python, Supabase, and Vercel, owning implementation across frontend and backend systems.",
+      "Worked directly with the founding team on product strategy, UX decisions, and the technical foundation for future development.",
     ],
   },
   {
@@ -146,8 +160,9 @@ export const experience: Experience[] = [
     start: 'Aug 2024',
     end: 'May 2025',
     highlights: [
-      'Built full-stack features for Auto Vision, a dealership web app for viewing, tracking, and selling vehicles, using Vue.js and C#.',
-      'Recognized as Team MVP for leading the UX design and integration of an AI-powered chatbot and messaging system.',
+      "Developed full-stack features for Auto Vision, a dealership inventory and sales platform, using Vue.js, C#, and backend API integrations.",
+      "Led UX design and implementation of an AI-powered chatbot and messaging experience for interactive product showcases, earning the Team MVP award.",
+      "Collaborated within an Agile engineering team on feature development, code reviews, debugging, and continuous product improvements.",
     ],
   },
   {
@@ -157,7 +172,10 @@ export const experience: Experience[] = [
     start: 'May 2024',
     end: 'Dec 2024',
     highlights: [
-      'Designed client interfaces in Figma and built frontend features in Vue.js, including ClearStack’s production landing page.',
+      "Designed and developed user-facing application interfaces using Figma and Vue.js, translating client requirements into functional frontend experiences.",
+      "Created interactive prototypes and refined interface designs in collaboration with clients and engineers.",
+      "Developed and implemented the company's production landing page, owning both the visual design and frontend development.",
+      "Contributed to CI/CD workflows and explored AI integrations to improve application experiences.",
     ],
   },
   {
@@ -166,7 +184,9 @@ export const experience: Experience[] = [
     start: 'Oct 2022',
     end: 'Aug 2023',
     highlights: [
-      'Built Vue.js and Spring Boot software connecting banking hardware, backend systems, and teller applications, plus an internal automated QA tool.',
+      "Developed application features using Vue.js and Java Spring Boot, connecting banking hardware, backend services, and frontend teller applications.",
+      "Built an internal automated QA tool using Java and Vue.js to streamline testing workflows.",
+      "Collaborated with a four-person team to establish a reusable Figma design system supporting consistent application interfaces.",
     ],
   },
 ];
@@ -174,36 +194,14 @@ export const experience: Experience[] = [
 /** Roles shown in full; the rest render as a compact "Earlier" list. */
 export const FEATURED_EXPERIENCE_COUNT = 4;
 
-export const skills = {
-  core: [
-    'Next.js',
-    'React',
-    'Vue.js',
-    'JavaScript',
-    'Tailwind CSS',
-    'Java',
-    'C#',
-    'Figma',
-    'AI integrations',
-  ],
-  supporting: [
-    'TypeScript',
-    'Python',
-    'SQL',
-    'Flutter',
-    'Spring Boot',
-    'ASP.NET',
-    'REST APIs',
-    'Microservices',
-    'PostgreSQL / MySQL',
-    'Supabase',
-    'Firebase',
-    'Azure',
-    'Vercel',
-    'Cloudflare',
-    'CI/CD',
-  ],
-};
+export const skills = [
+  { category: 'Languages', items: ['TypeScript', 'JavaScript', 'HTML', 'CSS', 'C#', 'Java', 'Python', 'SQL'] },
+  { category: 'Frontend', items: ['React', 'Next.js', 'Vue.js', 'Tailwind CSS'] },
+  { category: 'Backend & Data', items: ['Spring Boot', 'ASP.NET', 'REST APIs', 'PostgreSQL'] },
+  { category: 'Cloud & DevOps', items: ['Git', 'Azure', 'Vercel'] },
+  { category: 'Design & UX', items: ['Figma', 'UI/UX Design', 'Design Systems'] },
+  { category: 'AI', items: ['Claude Code', 'Codex', 'Deepseek'] },
+];
 
 export const education = [
   {

@@ -10,8 +10,7 @@ export function Experience() {
     <Section
       id="experience"
       eyebrow="Experience"
-      title="Where I’ve been building"
-      intro="Production platforms, early-stage products, and client work — often at the same time, so part-time and contract roles are marked."
+      title="Professional experience"
       className="border-y border-border/60 bg-surface"
     >
       <ol className="relative space-y-12 border-l border-border pl-6 sm:pl-10">
@@ -22,7 +21,6 @@ export function Experience() {
               className="absolute -left-[29px] top-2 h-2.5 w-2.5 rounded-full bg-primary ring-4 ring-surface sm:-left-[45px]"
             />
             <RoleHeader role={role} />
-            {role.summary && <p className="mt-3 max-w-3xl text-muted-foreground">{role.summary}</p>}
             <ul className="mt-4 max-w-3xl list-disc space-y-2 pl-5 leading-relaxed marker:text-primary-soft">
               {role.highlights.map((highlight) => (
                 <li key={highlight}>{highlight}</li>
@@ -52,7 +50,9 @@ export function Experience() {
             {earlier.map((role) => (
               <li key={role.company} className="rounded-xl border border-border bg-card p-5">
                 <RoleHeader role={role} compact />
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{role.highlights.join(' ')}</p>
+                <ul className="mt-3 list-disc space-y-2 pl-4 text-sm leading-relaxed text-muted-foreground marker:text-primary-soft">
+                  {role.highlights.map((point) => <li key={point}>{point}</li>)}
+                </ul>
               </li>
             ))}
           </ul>

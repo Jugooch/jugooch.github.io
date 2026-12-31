@@ -8,9 +8,8 @@ export function Work() {
   return (
     <Section
       id="work"
-      eyebrow="Selected work"
-      title="Things I’ve designed and shipped"
-      intro="Most of my day job is internal platform work, so these are the public ones."
+      eyebrow="Portfolio"
+      title="Selected projects"
     >
       <div className="space-y-16 sm:space-y-24">
         {projects.map((project, index) => (

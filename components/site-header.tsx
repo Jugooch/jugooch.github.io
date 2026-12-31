@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { FileTextIcon } from 'lucide-react';
 import { navItems, profile } from '@/lib/site';
 
@@ -12,17 +11,17 @@ export function SiteHeader() {
         Skip to content
       </a>
       <nav aria-label="Primary" className="shell flex h-full items-center justify-between gap-4">
-        <Link href="/" className="font-semibold tracking-tight hover:text-primary-soft">
-          <span className="sm:hidden" aria-hidden="true">JG</span>
+        <a href="#top" className="flex items-center gap-2 font-semibold tracking-tight hover:text-primary-soft">
+          <span aria-hidden="true" className="sm:hidden">JG</span>
           <span className="sr-only sm:not-sr-only">{profile.name}</span>
-        </Link>
+        </a>
         <div className="flex items-center gap-4 sm:gap-7">
-          <ul className="flex items-center gap-4 text-sm text-muted-foreground sm:gap-6">
+          <ul className="flex items-center gap-3 text-[13px] sm:text-sm text-muted-foreground sm:gap-6">
             {navItems.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="transition-colors hover:text-foreground">
+                <a href={item.href} className="inline-flex min-h-11 items-center transition-colors hover:text-foreground">
                   {item.label}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>
@@ -30,7 +29,7 @@ export function SiteHeader() {
             href={profile.resume}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm transition-colors hover:border-primary/60 md:inline-flex"
+            className="hidden items-center min-h-11 gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm transition-colors hover:border-primary/60 md:inline-flex"
           >
             <FileTextIcon className="h-4 w-4" aria-hidden="true" />
             Resume

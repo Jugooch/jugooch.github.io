@@ -5,14 +5,23 @@ import { CheckCircle2Icon, Loader2Icon, MailIcon, SendIcon, TriangleAlertIcon } 
 import { profile } from '@/lib/site';
 
 const EMAILJS = {
-  publicKey: 'ODxwqmAv2YZSAAZmm',
-  serviceId: 'service_r089xfk',
-  templateId: 'template_9rg7sjs',
+  publicKey: 'MvuWEKUPjd_YI_EAM',
+  serviceId: 'service_52as9wu',
+  templateId: 'template_t4dw9kl',
 };
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
-const emptyForm = { name: '', email: '', message: '' };
+// Field names match the EmailJS template variables.
+const emptyForm = { firstName: '', lastName: '', email: '', company: '', phone: '', message: '' };
+
+const fields = [
+  { name: 'firstName', label: 'First name', type: 'text', autoComplete: 'given-name', required: true },
+  { name: 'lastName', label: 'Last name', type: 'text', autoComplete: 'family-name', required: true },
+  { name: 'email', label: 'Email', type: 'email', autoComplete: 'email', required: true },
+  { name: 'company', label: 'Company', type: 'text', autoComplete: 'organization', required: false },
+  { name: 'phone', label: 'Phone', type: 'tel', autoComplete: 'tel', required: false },
+] as const;
 
 const fieldClass =
   'w-full rounded-lg border border-input bg-background px-4 py-2.5 text-foreground placeholder:text-muted-foreground/60 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/40';
@@ -37,10 +46,9 @@ export function Contact() {
         EMAILJS.serviceId,
         EMAILJS.templateId,
         {
-          from_name: form.name,
-          from_email: form.email,
-          subject: `Portfolio message from ${form.name}`,
-          message: form.message,
+          ...form,
+          company: form.company.trim() || 'Not provided',
+          phone: form.phone.trim() || 'Not provided',
         },
         { publicKey: EMAILJS.publicKey },
       );
@@ -75,27 +83,22 @@ export function Contact() {
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="grid gap-5 sm:grid-cols-2">
-            <div className="space-y-2">
-              <label htmlFor="contact-name" className="text-sm font-medium">
-                Name
-              </label>
-              <input id="contact-name" name="name" autoComplete="name" required value={form.name} onChange={update} className={fieldClass} />
-            </div>
-            <div className="space-y-2">
-              <label htmlFor="contact-email" className="text-sm font-medium">
-                Email
-              </label>
-              <input
-                id="contact-email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                value={form.email}
-                onChange={update}
-                className={fieldClass}
-              />
-            </div>
+            {fields.map(({ name, label, ...props }) => (
+              <div key={name} className={name === 'email' ? 'space-y-2 sm:col-span-2' : 'space-y-2'}>
+                <label htmlFor={`contact-${name}`} className="text-sm font-medium">
+                  {label}
+                  {!props.required && <span className="text-muted-foreground"> (optional)</span>}
+                </label>
+                <input
+                  {...props}
+                  id={`contact-${name}`}
+                  name={name}
+                  value={form[name]}
+                  onChange={update}
+                  className={fieldClass}
+                />
+              </div>
+            ))}
           </div>
           <div className="space-y-2">
             <label htmlFor="contact-message" className="text-sm font-medium">

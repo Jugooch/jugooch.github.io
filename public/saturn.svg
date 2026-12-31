@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 450" fill="none">
+ <defs>
+  <radialGradient id="planet" cx=".23" cy=".12" r=".9">
+   <stop stop-color="#fff1ff"/><stop offset=".19" stop-color="#d8c4ff"/><stop offset=".47" stop-color="#9371e0"/><stop offset=".76" stop-color="#38266e"/><stop offset=".97" stop-color="#15132e"/><stop offset="1" stop-color="#302554"/>
+  </radialGradient>
+  <linearGradient id="dust"><stop stop-color="#a386e7"/><stop offset=".38" stop-color="#f4ddff"/><stop offset="1" stop-color="#8867c7"/></linearGradient>
+  <clipPath id="disc"><circle r="143"/></clipPath>
+  <path id="star" d="M0 -14Q1 -1 11 0Q1 1 0 14Q-1 1 -11 0Q-1 -1 0 -14" fill="#f0dcff"/>
+  <g id="rings" stroke="url(#dust)">
+   <ellipse rx="240" ry="48" stroke-width="1"/>
+   <ellipse rx="221" ry="43" stroke-width="6" opacity=".8"/>
+   <ellipse rx="211" ry="40" stroke-width="2"/>
+   <ellipse rx="198" ry="36" stroke-width="4" opacity=".45"/>
+  </g>
+ </defs>
+ <g transform="translate(270 225) rotate(-24)">
+  <use href="#rings"/>
+  <circle r="143" fill="url(#planet)"/>
+  <g clip-path="url(#disc)" stroke="#f1dcff" opacity=".1">
+   <path d="M-150 -97 Q0 -60 150 -97 M-150 -70 Q0 -30 150 -70 M-150 65 Q0 108 150 65" stroke-width="13"/>
+   <path d="M-150 -85 Q0 -48 150 -85 M-150 -35 Q0 6 150 -35 M-150 46 Q0 86 150 46" stroke-width="4"/>
+  </g>
+  <svg x="-250" y="0" width="500" height="60" viewBox="-250 0 500 60" overflow="hidden"><use href="#rings"/></svg>
+ </g>
+ <g fill="url(#planet)"><circle cx="95" cy="120" r="22"/><circle cx="438" cy="326" r="12"/></g>
+ <use href="#star" x="406" y="70"/><use href="#star" x="155" y="370"/><use href="#star" x="484" y="246"/>
+</svg>

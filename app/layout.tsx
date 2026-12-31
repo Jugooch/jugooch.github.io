@@ -9,7 +9,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 const description =
-  'Justice Gooch is a full-stack software engineer who builds and ships products end to end — Next.js, Vue, Java, and C# — with a strong product-design background.';
+  'Justice Gooch is a full-stack software engineer and founder of Icarian Software Solutions. Explore ConTrack, Cademio and his work on commerce platforms supporting 100+ storefronts.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
@@ -29,8 +29,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
   icons: {
     icon: [
-      { url: '/favico.svg', type: 'image/svg+xml' },
-      { url: '/favico.jpg', type: 'image/jpeg' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
     ],
   },
   verification: {

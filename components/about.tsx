@@ -4,10 +4,10 @@ import { education, skills } from '@/lib/site';
 
 export function About() {
   return (
-    <Section id="about" eyebrow="About" title="Design-minded, engineering-first">
+    <Section id="about" eyebrow="About" title="Get to know me">
       <div className="grid gap-10 md:grid-cols-[220px_1fr] md:gap-14 lg:grid-cols-[260px_1fr]">
         <Image
-          src="/me.webp"
+          src="/justice-2026.webp"
           alt="Portrait of Justice Gooch"
           width={640}
           height={640}
@@ -16,14 +16,18 @@ export function About() {
         />
         <div className="max-w-[65ch] space-y-5 text-lg leading-relaxed text-muted-foreground">
           <p>
-            I work in the overlap between product design and engineering, and I think about products from
-            the interface in. I like being the person who can sit with a client, sketch the flow in Figma,
-            and then go build the API, the data model, and the deploy pipeline behind it.
+            Hi, I’m Justice. My favorite part of building software is watching someone use a thing that started
+            as a sketch. That’s why I like to stay involved from the first conversation with a client through
+            the Figma prototype, the code and the fixes that come after launch.
           </p>
           <p>
-            Outside of work, I dabble in music and play video games, especially MMOs like Final Fantasy XIV.
-            I also love hiking, and walkable cities where I can spend an afternoon exploring
-            neighborhoods, trying restaurants, and stopping into little shops along the way.
+            I love anime, hiking new trails and playing video games, especially MMOs like Final Fantasy XIV.
+            Lately I’ve been teaching myself game development in Unreal Engine by making my own cozy RPG.
+            I started from scratch, and half the fun is figuring out how to make the little things work.
+          </p>
+          <p>
+            I’m looking for a team where I can keep building hands-on, learn from the people around me
+            and bring ideas of my own. If that sounds like your team, <a className="text-primary-soft underline underline-offset-4" href="#contact">I’d love to talk</a>.
           </p>
         </div>
       </div>

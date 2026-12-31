@@ -79,3 +79,37 @@
     @apply rounded-full border border-primary/25 bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary-soft;
   }
 }
+
+.hero {
+  background: radial-gradient(ellipse 48% 85% at 78% 50%, #302254, transparent);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(1px 1px at 14% 23%, #eee, transparent),
+    radial-gradient(1.5px 1.5px at 71% 65%, #baafff, transparent),
+    radial-gradient(1px 1px at 46% 89%, #fff, transparent);
+  background-size: 147px 139px, 209px 191px, 117px 153px;
+  opacity: .65;
+}
+.planet {
+  position: absolute;
+  z-index: -1;
+  width: 46%;
+  right: 0;
+  top: 55%;
+  transform: translateY(-50%);
+  aspect-ratio: 6 / 5;
+  background: url(/saturn.svg) center / contain no-repeat;
+}
+@media (max-width: 767px) {
+  .planet { width: 122px; top: 96px; right: -18px; }
+  .hero .eyebrow { font-size: .7rem; letter-spacing: .12em; }
+}
+.btn-primary {
+  background: #c3afff;
+  color: #171129;
+}
+.btn-primary:hover { background: #d9caff; }
+.btn { min-height: 44px; }
